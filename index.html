@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ceren Kababaş | Portfolyo</title>
+  <meta name="description" content="Bilgisayar mühendisliği öğrencisi Ceren Kababaş'ın projeleri ve teknik notları.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- JavaScript olmadan Tema ve Mobil Menü kontrolü -->
+  <input type="checkbox" id="tema-toggle" class="hidden-check" aria-label="Temayı değiştir">
+  <input type="checkbox" id="menu-toggle" class="hidden-check" aria-label="Menüyü aç veya kapat">
+
+  <div class="site-wrapper">
+    <!-- ===== Navbar ===== -->
+    <header class="navbar">
+      <nav class="container nav-inner">
+        <a href="#giris" class="logo">Ceren Kababaş</a>
+
+        <ul class="nav-links">
+          <li><a href="#hakkimda">Hakkımda</a></li>
+          <li><a href="#egitim">Eğitim</a></li>
+          <li><a href="#yolculuk">Yolculuğum</a></li>
+          <li><a href="#projeler">Projelerim</a></li>
+          <li><a href="#notlar">Notlar</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <label for="tema-toggle" class="icon-btn tema-label" title="Temayı değiştir">
+            <span class="ikon-ay">☾</span>
+            <span class="ikon-gunes">☀</span>
+          </label>
+          <label for="menu-toggle" class="icon-btn menu-btn" title="Menü">☰</label>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ===== Giriş (Hero) ===== -->
+      <section id="giris" class="container hero">
+        <div class="hero-left">
+          <span class="eyebrow">✦ Hoş geldiniz</span>
+          <h1>Merhaba, Ben Ceren Kababaş</h1>
+          <p class="subtitle">Bilgisayar Mühendisliği 2. Sınıf Öğrencisi | Yazılım, gömülü sistemler ve siber güvenlik alanlarında kendimi geliştirmeye çalışıyorum.</p>
+          <div class="hero-buttons">
+            <a href="#projeler" class="btn">Çalışmalarımı İncele</a>
+            <a href="https://github.com/crn423642-creator" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+            <a href="https://www.linkedin.com/in/ceren-k-3403043a5?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
+          </div>
+        </div>
+
+        <!-- Sadeleştirilmiş Sağ Profil Kartı -->
+        <aside class="profile-card">
+          <div class="status-badge">
+            <span class="status-dot"></span>
+            Aktif olarak geliştiriyorum
+          </div>
+          <ul class="quick-stats">
+            <li>
+              <small>Üniversite</small>
+              <strong>BŞEÜ — Bilgisayar Müh.</strong>
+            </li>
+            <li>
+              <small>Güncel Odak</small>
+              <strong>Flutter, Arduino &amp; Siber Güvenlik</strong>
+            </li>
+            <li>
+              <small>Beklenen Mezuniyet</small>
+              <strong>2029</strong>
+            </li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- ===== Hakkımda ===== -->
+      <section id="hakkimda" class="section-bordered">
+        <div class="container">
+          <h2>Hakkımda</h2>
+          <p class="about">
+            Bilecik Şeyh Edebali Üniversitesi Bilgisayar Mühendisliği 2. sınıf öğrencisiyim.
+            Mobil uygulama geliştirme, gömülü sistemler (Arduino) ve siber güvenlik alanlarında projeler üretiyorum.
+            Bu sayfa geliştirdiğim projeleri, sertifikalarımı ve teknik notlarımı bir araya getirmek için hazırlandı.
+          </p>
+          <ul class="pills" aria-label="Yetenekler">
+            <li>C</li>
+            <li>Java</li>
+            <li>Dart &amp; Flutter</li>
+            <li>HTML &amp; CSS</li>
+            <li>SQLite / MySQL</li>
+            <li>Arduino</li>
+            <li>Linux</li>
+            <li>Git &amp; GitHub</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== Eğitim (Ayrı Bölüm) ===== -->
+      <section id="egitim" class="section-bordered">
+        <div class="container">
+          <h2>Eğitim</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-date">2025 – 2029</span>
+              <div class="timeline-content">
+                <h3>Bilecik Şeyh Edebali Üniversitesi</h3>
+                <p>Bilgisayar Mühendisliği lisans eğitimi. İlk yılı alttan ders bırakmadan tamamlayarak 2. sınıfa geçtim.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Yolculuğum (Ayrı Bölüm) ===== -->
+      <section id="yolculuk" class="section-bordered">
+        <div class="container">
+          <h2>Yolculuğum</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-date">2026</span>
+              <div class="timeline-content">
+                <h3>Teknik Sertifikalar &amp; Programlar</h3>
+                <p>Kodluyoruz &amp; NGN siber güvenlik programını ve edX/HP teknik sertifikasını tamamladım.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-date">2026</span>
+              <div class="timeline-content">
+                <h3>İlk Donanım &amp; Açık Kaynak Projesi</h3>
+                <p>Arduino Uno ile tek tuşlu taşınabilir mini oyun konsolu tasarlayıp devre şemaları ve dokümantasyonuyla GitHub'da yayınladım.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Projeler ===== -->
+      <section id="projeler" class="section-bordered">
+        <div class="container">
+          <h2>Projelerim</h2>
+          <div class="grid projects">
+            <article class="card">
+              <span class="tag">Flutter / Dart / SQLite</span>
+              <h3>Dalga — Kişisel Finans Uygulaması</h3>
+              <p>Kullanıcıların gelir-gider takibi yaptıkça maskot karakteri Rüzgar'ı geliştirdiği, deniz temalı ve oyunlaştırılmış mobil uygulama.</p>
+              <a href="https://github.com/crn423642-creator" target="_blank" rel="noopener noreferrer" class="card-link">Detayları Gör →</a>
+            </article>
+            <article class="card">
+              <span class="tag">Arduino / C++</span>
+              <h3>Tek Tuşlu Arduino Oyun Konsolu</h3>
+              <p>Arduino Uno ve I2C LCD ekran kullanarak donanım ve gömülü yazılım mantığıyla tasarladığım taşınabilir mini oyun konsolu.</p>
+              <a href="https://github.com/crn423642-creator/one-button-arduino-console" target="_blank" rel="noopener noreferrer" class="card-link">GitHub'da İncele →</a>
+            </article>
+            <article class="card">
+              <span class="tag">Mobil / OCR Konsept</span>
+              <h3>Kozmetik İçerik Analiz Uygulaması (InciPao)</h3>
+              <p>OCR etiket tarama, son kullanma tarihi (PAO) takibi ve etken madde çakışma uyarıları sunan mobil uygulama konsepti.</p>
+              <span class="card-link muted-link">Fikir Aşamasında</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Notlar ===== -->
+      <section id="notlar" class="section-bordered">
+        <div class="container">
+          <h2>Paylaşımlarım &amp; Notlar</h2>
+          <div class="grid notes">
+            <article class="card">
+              <time datetime="2026-12">Aralık 2026</time>
+              <h3>Siber Güvenlik ve Ağ Servisleri</h3>
+              <p>Linux ortamında SSH, FTP, Redis ve MySQL servislerinin çalışma mantığı ve temel güvenlik sıkılaştırma adımları üzerine notlarım.</p>
+            </article>
+            <article class="card">
+              <time datetime="2026-11">Kasım 2026</time>
+              <h3>Donanım ve Yazılımın Kesişimi</h3>
+              <p>Breadboard üzerinde kurulan basit mantık kapılarından mikrodenetleyici tabanlı projelere geçiş sürecinde edindiğim deneyimler.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== İletişim ===== -->
+      <section id="iletisim" class="section-bordered">
+        <div class="container contact-wrap">
+          <h2>İletişim</h2>
+          <p class="about">Projelerim hakkında konuşmak veya iş birliği için bana aşağıdaki kanallardan ulaşabilirsiniz.</p>
+          <div class="buttons">
+            <a class="btn" href="https://github.com/crn423642-creator" target="_blank" rel="noopener noreferrer">GitHub Profilim</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/ceren-k-3403043a5?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer">LinkedIn Profilim</a>
+            <a class="btn btn-outline" href="mailto:9188244@ogrenci.bilecik.edu.tr">E-posta Gönder</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2026 Ceren Kababaş — Tüm Hakları Saklıdır.</footer>
+  </div>
+
+</body>
+</html>
