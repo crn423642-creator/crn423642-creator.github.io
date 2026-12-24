@@ -469,13 +469,22 @@ footer {
   }
 }
 
-.card, .profile-card, .btn {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.25s ease, color 0.25s ease;
+@keyframes btnPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(212, 137, 156, 0.55), 0 0 22px rgba(212, 137, 156, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(212, 137, 156, 0.9), 0 0 38px rgba(212, 137, 156, 0.5);
+  }
 }
 
-.card::before, .profile-card::before, .btn::before {
+.card, .profile-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card::before, .profile-card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -502,16 +511,26 @@ footer {
 
 .card:hover, .profile-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4), 0 0 18px var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4), 0 0 24px rgba(212, 137, 156, 0.4);
+}
+
+.card:hover::before, .profile-card:hover::before {
+  opacity: 1;
+  animation: signalGlow 1.8s linear infinite;
+}
+
+/* Butonların etrafındaki belirgin ışık parlaması */
+.btn {
+  transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .btn:hover {
-  box-shadow: 0 0 18px var(--accent-soft);
-}
-
-.card:hover::before, .profile-card:hover::before, .btn:hover::before {
-  opacity: 1;
-  animation: signalGlow 1.8s linear infinite;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px rgba(212, 137, 156, 0.8), 0 0 32px rgba(212, 137, 156, 0.45);
+  animation: btnPulse 1.6s ease-in-out infinite;
 }
 /* ===== Katmanlı Kaydırma Animasyonu (Saf CSS) ===== */
 @keyframes layeredReveal {
