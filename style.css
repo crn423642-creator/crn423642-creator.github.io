@@ -459,7 +459,7 @@ footer {
   font-size: 0.9rem;
 }
 
-/* ===== Fare Gelince Sinyal / Akım Işığı Efekti ===== */
+/* ===== Fare Gelince Sinyal / Akım Işığı Efekti (Kartlar + Butonlar) ===== */
 @keyframes signalGlow {
   0% {
     background-position: -200% 0;
@@ -469,13 +469,13 @@ footer {
   }
 }
 
-.card, .profile-card {
+.card, .profile-card, .btn {
   position: relative;
   overflow: hidden;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
-.card::before, .profile-card::before {
+.card::before, .profile-card::before, .btn::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -505,11 +505,14 @@ footer {
   box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4), 0 0 18px var(--accent-soft);
 }
 
-.card:hover::before, .profile-card:hover::before {
+.btn:hover {
+  box-shadow: 0 0 18px var(--accent-soft);
+}
+
+.card:hover::before, .profile-card:hover::before, .btn:hover::before {
   opacity: 1;
   animation: signalGlow 1.8s linear infinite;
 }
-
 /* ===== Katmanlı Kaydırma Animasyonu (Saf CSS) ===== */
 @keyframes layeredReveal {
   from {
@@ -528,62 +531,6 @@ footer {
     animation-timeline: view();
     animation-range: entry 5% cover 30%;
   }
-}
-
-/* ===== Küçük Sürpriz (Easter Egg - Rüzgar) ===== */
-.easter-egg {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 200;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.6rem;
-}
-
-.egg-trigger {
-  width: 38px;
-  height: 38px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  color: var(--accent);
-  font-size: 1rem;
-  cursor: pointer;
-  opacity: 0.55;
-  box-shadow: var(--shadow);
-  transition: opacity 0.25s ease, transform 0.3s ease, border-color 0.25s ease;
-}
-
-.easter-egg:hover .egg-trigger {
-  opacity: 1;
-  border-color: var(--accent);
-  transform: rotate(90deg) scale(1.1);
-}
-
-.egg-popup {
-  background: var(--bg-card);
-  border: 1px solid var(--accent);
-  color: var(--text);
-  font-size: 0.85rem;
-  font-weight: 500;
-  padding: 0.65rem 1rem;
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(10px) scale(0.95);
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.easter-egg:hover .egg-popup {
-  opacity: 1;
-  transform: translateY(0) scale(1);
 }
 
 /* ===== Mobil Uyum ===== */
