@@ -2,236 +2,114 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ceren Kababaş | Portfolyo</title>
-  <meta name="description" content="Bilgisayar mühendisliği öğrencisi Ceren Kababaş'ın projeleri ve iletişim bilgileri.">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dizi Rehberi | Hangi Karaktersin?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- JavaScript olmadan Tema, Dil ve Mobil Menü kontrolü -->
-  <input type="checkbox" id="tema-toggle" class="hidden-check" aria-label="Temayı değiştir">
-  <input type="checkbox" id="lang-toggle" class="hidden-check" aria-label="Dili değiştir">
-  <input type="checkbox" id="menu-toggle" class="hidden-check" aria-label="Menüyü aç veya kapat">
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo" onclick="goHome(); return false;">Dizi Rehberi</a>
+      <button id="homeBtn" class="nav-btn hidden" onclick="goHome()">← Tüm Diziler</button>
+    </div>
+  </header>
 
-  <div class="site-wrapper">
-    <!-- ===== Navbar ===== -->
-    <header class="navbar">
-      <nav class="container nav-inner">
-        <a href="#giris" class="logo">Ceren Kababaş</a>
+  <main class="container">
+    <!-- Ana Sayfa: Dizi Seçimi -->
+    <section id="homeView">
+      <div class="hero">
+        <h1>Hangi Dizi Karakterisin?</h1>
+        <p>Bir dizi seç, karakterleri incele veya tahminini yapıp 10 soruda hangi karakter olduğunu öğren.</p>
+      </div>
+      <div id="seriesGrid" class="series-grid"></div>
+    </section>
 
-        <ul class="nav-links">
-          <li>
-            <a href="#hakkimda">
-              <span class="lang-tr">Hakkımda</span>
-              <span class="lang-en">About</span>
-            </a>
-          </li>
-          <li>
-            <a href="#egitim">
-              <span class="lang-tr">Eğitim</span>
-              <span class="lang-en">Education</span>
-            </a>
-          </li>
-          <li>
-            <a href="#projeler">
-              <span class="lang-tr">Projelerim</span>
-              <span class="lang-en">Projects</span>
-            </a>
-          </li>
-          <li>
-            <a href="#iletisim">
-              <span class="lang-tr">İletişim</span>
-              <span class="lang-en">Contact</span>
-            </a>
-          </li>
-        </ul>
-
-        <div class="nav-actions">
-          <label for="lang-toggle" class="icon-btn lang-btn" title="Dil değiştir / Change language">
-            <span class="lang-tr">EN</span>
-            <span class="lang-en">TR</span>
-          </label>
-          <label for="tema-toggle" class="icon-btn tema-label" title="Temayı değiştir">
-            <span class="ikon-ay">☾</span>
-            <span class="ikon-gunes">☀</span>
-          </label>
-          <label for="menu-toggle" class="icon-btn menu-btn" title="Menü">☰</label>
+    <!-- Dizi İçi Ekran -->
+    <section id="seriesView" class="hidden">
+      <div class="series-banner">
+        <div class="banner-info">
+          <h1 id="bannerTitle">Dizi Adı</h1>
+          <p id="bannerDesc">Açıklama</p>
         </div>
-      </nav>
-    </header>
+        <button class="btn-primary" onclick="startQuiz()">10 Soruluk Testi Başlat</button>
+      </div>
 
-    <main>
-      <!-- ===== Giriş (Hero) ===== -->
-      <section id="giris" class="container hero hero-centered">
-        <h1>
-          <span class="lang-tr">Merhaba, Ben Ceren Kababaş</span>
-          <span class="lang-en">Hi, I'm Ceren Kababaş</span>
-        </h1>
-        <p class="subtitle">
-          <span class="lang-tr">Bilgisayar Mühendisliği 2. Sınıf Öğrencisi | Yazılım, gömülü sistemler ve siber güvenlik alanlarında kendimi geliştirmeye çalışıyorum.</span>
-          <span class="lang-en">2nd-Year Computer Engineering Student | Continuously learning and building across software, embedded systems, and cybersecurity.</span>
-        </p>
-      </section>
+      <div class="tabs">
+        <button id="tabChars" class="tab-btn active" onclick="switchTab('chars')">Karakter Seçimi</button>
+        <button id="tabQuiz" class="tab-btn" onclick="startQuiz()">Hangi Karaktersin? (10 Soru)</button>
+      </div>
 
-      <!-- ===== Hakkımda ===== -->
-      <section id="hakkimda" class="section-bordered">
-        <div class="container">
-          <h2>
-            <span class="lang-tr">Hakkımda</span>
-            <span class="lang-en">About Me</span>
-          </h2>
-          <p class="about">
-            <span class="lang-tr">
-              Bilecik Şeyh Edebali Üniversitesi Bilgisayar Mühendisliği 2. sınıf öğrencisiyim.
-              Mobil uygulama geliştirme, gömülü sistemler (Arduino) ve siber güvenlik alanlarında projeler üretiyorum.
-              Bu sayfa geliştirdiğim projeleri ve çalışmalarımı bir araya getirmek için hazırlandı.
-            </span>
-            <span class="lang-en">
-              I'm a second-year Computer Engineering student at Bilecik Şeyh Edebali University.
-              I build projects across mobile app development, embedded systems (Arduino), and cybersecurity.
-              This site brings together my projects and work.
-            </span>
-          </p>
-          <ul class="pills" aria-label="Yetenekler">
-            <li>C</li>
-            <li>Java</li>
-            <li>Dart &amp; Flutter</li>
-            <li>HTML &amp; CSS</li>
-            <li>Arduino</li>
-            <li>Linux</li>
-            <li>Git &amp; GitHub</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ===== Eğitim ===== -->
-      <section id="egitim" class="section-bordered">
-        <div class="container">
-          <h2>
-            <span class="lang-tr">Eğitim</span>
-            <span class="lang-en">Education</span>
-          </h2>
-          <div class="timeline">
-            <div class="timeline-item">
-              <span class="timeline-date">2025</span>
-              <div class="timeline-content">
-                <h3>
-                  <span class="lang-tr">Bilecik Şeyh Edebali Üniversitesi</span>
-                  <span class="lang-en">Bilecik Şeyh Edebali University</span>
-                </h3>
-                <p>
-                  <span class="lang-tr">Bilgisayar Mühendisliği lisans eğitimi.</span>
-                  <span class="lang-en">B.Sc. in Computer Engineering.</span>
-                </p>
-              </div>
-            </div>
+      <!-- Karakter Seçimi Sekmesi -->
+      <div id="charsSection">
+        <div id="selectedPreview" class="selected-preview hidden">
+          <img id="prevImg" src="" alt="">
+          <div>
+            <h3 id="prevName"></h3>
+            <div id="prevRole" class="role"></div>
+            <div id="prevQuote" class="quote"></div>
+            <div id="prevDesc" class="desc"></div>
           </div>
         </div>
-      </section>
+        <div id="charGrid" class="char-grid"></div>
+      </div>
 
-      <!-- ===== Projeler ===== -->
-      <section id="projeler" class="section-bordered">
-        <div class="container">
-          <h2>
-            <span class="lang-tr">Projelerim</span>
-            <span class="lang-en">Projects</span>
-          </h2>
-          <div class="grid projects">
-            <article class="card">
-              <span class="tag">Flutter / Dart</span>
-              <h3>
-                <span class="lang-tr">Dalga — Kişisel Finans Uygulaması</span>
-                <span class="lang-en">Dalga — Personal Finance App</span>
-              </h3>
-              <p>
-                <span class="lang-tr">Kullanıcıların gelir-gider takibi yaptıkça maskot karakteri Rüzgar'ı geliştirdiği, deniz temalı ve oyunlaştırılmış mobil uygulama.</span>
-                <span class="lang-en">A sea-themed, gamified mobile app where users grow their mascot character "Rüzgar" as they track income and expenses.</span>
-              </p>
-              <span class="card-link muted-link">
-                <span class="lang-tr">Geliştirme Aşamasında</span>
-                <span class="lang-en">In Development</span>
-              </span>
-            </article>
-            <article class="card">
-              <span class="tag">Arduino / C</span>
-              <h3>
-                <span class="lang-tr">Tek Tuşlu Arduino Oyun Konsolu</span>
-                <span class="lang-en">One-Button Arduino Game Console</span>
-              </h3>
-              <p>
-                <span class="lang-tr">Arduino Uno ve I2C LCD ekran kullanarak donanım ve gömülü yazılım mantığıyla tasarladığım taşınabilir mini oyun konsolu.</span>
-                <span class="lang-en">A portable mini game console built with Arduino Uno and an I2C LCD screen, combining hardware and embedded logic.</span>
-              </p>
-              <a href="https://github.com/crn423642-creator/one-button-arduino-console" target="_blank" rel="noopener noreferrer" class="card-link">
-                <span class="lang-tr">GitHub'da İncele →</span>
-                <span class="lang-en">View on GitHub →</span>
-              </a>
-            </article>
-            <article class="card">
-              <span class="tag">
-                <span class="lang-tr">Mobil / OCR Konsept</span>
-                <span class="lang-en">Mobile / OCR Concept</span>
-              </span>
-              <h3>
-                <span class="lang-tr">Kozmetik İçerik Analiz Uygulaması (InciPao)</span>
-                <span class="lang-en">Cosmetic Ingredient Analyzer (InciPao)</span>
-              </h3>
-              <p>
-                <span class="lang-tr">OCR etiket tarama, son kullanma tarihi (PAO) takibi ve etken madde çakışma uyarıları sunan mobil uygulama konsepti.</span>
-                <span class="lang-en">A mobile app concept featuring OCR label scanning, PAO expiration tracking, and active ingredient conflict warnings.</span>
-              </p>
-              <span class="card-link muted-link">
-                <span class="lang-tr">Fikir Aşamasında</span>
-                <span class="lang-en">Concept Stage</span>
-              </span>
-            </article>
-          </div>
+      <!-- 10 Soruluk Test Sekmesi -->
+      <div id="quizSection" class="quiz-card hidden">
+        <div class="q-meta">
+          <span id="qCounter">Soru 1 / 10</span>
+          <span id="qSelectedInfo"></span>
         </div>
-      </section>
-
-      <!-- ===== İletişim ===== -->
-      <section id="iletisim" class="section-bordered">
-        <div class="container contact-wrap">
-          <h2>
-            <span class="lang-tr">İletişim</span>
-            <span class="lang-en">Contact</span>
-          </h2>
-          <p class="about">
-            <span class="lang-tr">Projelerim hakkında konuşmak veya iş birliği için bana aşağıdaki kanallardan ulaşabilirsiniz.</span>
-            <span class="lang-en">Feel free to reach out through the links below to discuss projects or collaborate.</span>
-          </p>
-          <div class="buttons">
-            <a class="btn" href="cv.pdf" target="_blank" rel="noopener noreferrer">
-              <span class="lang-tr">CV İncele</span>
-              <span class="lang-en">View CV</span>
-            </a>
-            <a class="btn" href="https://github.com/crn423642-creator" target="_blank" rel="noopener noreferrer">
-              <span class="lang-tr">GitHub Profilim</span>
-              <span class="lang-en">GitHub Profile</span>
-            </a>
-            <a class="btn" href="https://www.linkedin.com/in/ceren-k-3403043a5?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer">
-              <span class="lang-tr">LinkedIn Profilim</span>
-              <span class="lang-en">LinkedIn Profile</span>
-            </a>
-            <a class="btn" href="mailto:c.r.n.423642@gmail.com">
-              <span class="lang-tr">E-posta Gönder</span>
-              <span class="lang-en">Send Email</span>
-            </a>
-          </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
         </div>
-      </section>
-    </main>
+        <p id="questionText" class="question-text"></p>
+        <div id="optionsList" class="options-list"></div>
+      </div>
 
-    <footer>
-      <span class="lang-tr">© 2026 Ceren Kababaş — Tüm Hakları Saklıdır.</span>
-      <span class="lang-en">© 2026 Ceren Kababaş — All Rights Reserved.</span>
-    </footer>
-  </div>
+      <!-- Sonuç Ekranı -->
+      <div id="resultSection" class="quiz-card result-box hidden">
+        <div id="guessFeedback" class="guess-feedback hidden"></div>
+        <img id="resultImg" class="result-img" src="" alt="">
+        <h2 id="resultName"></h2>
+        <div id="resultQuote" class="result-quote"></div>
+        <p id="resultDesc" class="result-desc"></p>
+        <div class="result-actions">
+          <button class="btn-primary" onclick="startQuiz()">Testi Tekrar Çöz</button>
+          <button class="nav-btn" onclick="switchTab('chars')">Karakterlere Dön</button>
+        </div>
+      </div>
+    </section>
+  </main>
 
+  <!-- Hakkımda & İletişim Bölümü -->
+  <footer class="about-footer">
+    <div class="container about-content">
+      <h2>Hakkımda & İletişim</h2>
+      <p>
+        Merhaba, ben Ceren Kababaş. Bilecik Şeyh Edebali Üniversitesi Bilgisayar Mühendisliği 2. sınıf öğrencisiyim.
+        Bu site eğitim ve proje amaçlı hazırlanmıştır. İletişime geçmek veya siteye eklememi istediğiniz dizi/karakter önerilerinizi paylaşmak için aşağıdaki bağlantılardan bana ulaşabilirsiniz.
+      </p>
+      <div class="contact-buttons">
+        <a class="contact-btn" href="https://github.com/crn423642-creator" target="_blank" rel="noopener noreferrer">
+          GitHub Profilim
+        </a>
+        <a class="contact-btn" href="https://www.linkedin.com/in/ceren-k-3403043a5?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer">
+          LinkedIn Profilim
+        </a>
+        <a class="contact-btn" href="mailto:c.r.n.423642@gmail.com">
+          E-posta Gönder
+        </a>
+      </div>
+      <div class="copyright">
+        © 2026 Ceren Kababaş — Eğitim ve proje amaçlı geliştirilmiştir.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
